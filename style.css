@@ -1,12 +1,1312 @@
+/* ==========================================
+   ALL ABOUT GREEN
+   Golden Hour Nature Design
+   ========================================== */
 
-body {
-    background-color: #556B2F;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px;
+:root {
+    --night: #141B10;
+    --olive: #2C3A1F;
+    --sage: #A9B58B;
+    --cream: #F4E9D0;
+    --gold: #E9C77B;
+    --glass: rgba(20, 27, 16, 0.58);
+    --line: rgba(244, 233, 208, 0.14);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", Arial, Helvetica, sans-serif;
 }
 
-h1 {
-    font-size: 40px;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--night);
+    color: var(--cream);
+    font: 400 17px/1.75 var(--sans);
+}
+
+body.entrance-active {
+    overflow: hidden;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* ---------- LIVE BACKGROUND ---------- */
+
+#bgVideo {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#bgShade {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-color: rgba(20, 27, 16, var(--shade, 0.3));
+    box-shadow: inset 0 0 220px rgba(8, 12, 6, 0.55);
+}
+
+#bgShade.slow {
+    transition: background-color 2.6s ease;
+}
+
+#pollen {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+
+#scrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    height: 2px;
+    width: 0;
+    background: var(--gold);
+}
+
+
+/* ---------- MAGICAL ENTRANCE ---------- */
+
+#gardenEntrance {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(20, 27, 16, 0.78),
+            rgba(20, 27, 16, 0.62) 55%,
+            rgba(20, 27, 16, 0.48) 100%
+        );
+
+    transition: opacity 1.8s ease, visibility 1.8s;
+}
+
+#gardenEntrance.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.sun-glow {
+    position: absolute;
+    left: 56%;
+    top: 46%;
+
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            #fff6dc 0%,
+            #f6d58e 35%,
+            rgba(233, 199, 123, 0) 70%
+        );
+}
+
+#gardenEntrance.opening .sun-glow {
+    opacity: 1;
+    transform: scale(70);
+
+    transition:
+        opacity 0.6s ease,
+        transform 2.2s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.entrance-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+#gardenEntrance.opening .entrance-content {
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.entrance-content > * {
+    opacity: 0;
+    animation: rise 2s ease forwards;
+}
+
+.entrance-content h1 {
+    width: 100%;
+    margin: 0 0 22px;
+
+    font: 300 clamp(3rem, 9vw, 6.5rem)/1.15 var(--serif);
+
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+    overflow-wrap: break-word;
+
+    animation-delay: 0.5s;
+}
+
+.entrance-message {
+    max-width: 520px;
+    margin: 0 0 34px;
+
+    font: italic 400 1.4rem/1.6 var(--serif);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+
+    animation-delay: 1.5s;
+}
+
+#enterGarden {
+    padding: 13px 34px;
+
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+
+    background: rgba(20, 27, 16, 0.55);
+    color: var(--cream);
+
+    font: 500 0.95rem var(--sans);
+    letter-spacing: 0.06em;
+
+    cursor: pointer;
+    animation-delay: 2.4s;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        transform 0.3s;
+}
+
+#enterGarden:hover {
+    background: var(--gold);
+    color: var(--night);
+    transform: translateY(-2px);
+}
+
+#enterGarden:disabled {
+    cursor: wait;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Hide the actual homepage while the entrance is active.
+   The nature video remains visible behind the entrance. */
+
+body.entrance-active > header,
+body.entrance-active > nav,
+body.entrance-active > main,
+body.entrance-active > footer {
+    visibility: hidden;
+}
+
+
+/* ---------- HERO ---------- */
+
+#header {
+    min-height: 72vh;
+    padding: 80px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero-content h1 {
+    margin: 0 0 18px;
+
+    font: 300 clamp(3rem, 8vw, 6.5rem)/1.12 var(--serif);
+
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    margin: 0 0 12px;
+    font-size: 1.12rem;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 30px;
+
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: background 0.3s, color 0.3s;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: var(--night);
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+#navigation {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    padding: 10px 16px;
+
+    background: rgba(20, 27, 16, 0.5);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--line);
+}
+
+#navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#navigation a {
+    display: block;
+    padding: 7px 14px;
+
+    color: var(--cream);
+    font-size: 0.92rem;
+    text-decoration: none;
+
+    border-bottom: 1px solid transparent;
+
+    transition: color 0.25s, border-color 0.25s;
+}
+
+#navigation a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+
+/* ---------- MAIN LAYOUT AND CARDS ---------- */
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    gap: 32px;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.content-card,
+.sidebar {
+    background: var(--glass);
+
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.content-card {
+    margin-bottom: 26px;
+    padding: 36px;
+}
+
+h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--cream);
+}
+
+.content-card h2 {
+    margin: 4px 0 14px;
+    font-size: 2.3rem;
+    line-height: 1.15;
+}
+
+.content-card p,
+.sidebar p {
+    color: rgba(244, 233, 208, 0.86);
+}
+
+.section-label {
+    margin: 0;
+    color: var(--sage) !important;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+}
+
+.home-highlight {
+    font: italic 400 1.5rem/1.4 var(--serif);
+    color: var(--gold) !important;
+}
+
+.home-button,
+.howto-button,
+.submit-button {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 11px 26px;
+
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+
+    background: transparent;
+    color: var(--gold);
+
+    font: 500 0.95rem var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.3s, color 0.3s;
+}
+
+.home-button:hover,
+.howto-button:hover,
+.submit-button:hover {
+    background: var(--gold);
+    color: var(--night);
+}
+
+.home-intro .howto-button {
+    margin-left: 10px;
+}
+
+
+/* ---------- SHADES OF GREEN ---------- */
+
+.color-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.color-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 14px;
+
+    background: rgba(244, 233, 208, 0.06);
+    border-radius: 10px;
+
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.color-swatch {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 8px;
+    border: 1px solid rgba(244, 233, 208, 0.3);
+}
+
+.forest { background: #174A32; }
+.olive { background: #556B2F; }
+.sage { background: #91A875; }
+.pistachio { background: #DCE5D2; }
+.emerald { background: #50C878; }
+.mint { background: #98FF98; }
+.moss { background: #8A9A5B; }
+.lime { background: #32CD32; }
+
+
+/* ---------- GREEN FACTS ---------- */
+
+.fact-list {
+    margin-top: 14px;
+}
+
+.fact-item {
+    padding: 8px 0;
+}
+
+.fact-number {
+    display: none;
+}
+
+.fact-item > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.accordion-trigger {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 16px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: rgba(244, 233, 208, 0.07);
+    color: var(--cream);
+
+    font: 500 1rem var(--sans);
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.25s;
+}
+
+.accordion-trigger:hover,
+.accordion-trigger[aria-expanded="true"] {
+    background: rgba(244, 233, 208, 0.14);
+}
+
+.accordion-icon {
+    color: var(--gold);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.accordion-panel {
+    margin: 0;
+    padding: 10px 16px 6px;
+    font-size: 0.98rem;
+}
+
+
+/* ---------- MY GREEN STORY ---------- */
+
+#story {
+    border-left: 3px solid var(--gold);
+    padding: 42px;
+}
+
+#story p {
+    line-height: 1.95;
+}
+
+#story .story-intro {
+    font: italic 400 1.7rem/1.3 var(--serif);
+    color: var(--gold);
+}
+
+#story strong {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+#story .story-ending {
+    margin-top: 26px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--line);
+
+    font: italic 400 1.25rem/1.6 var(--serif);
+    color: var(--cream);
+}
+
+
+/* ---------- GALLERY AND SLIDESHOW ---------- */
+
+.gallery-slideshow {
+    margin: 22px 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: rgba(8, 12, 6, 0.55);
+}
+
+.gallery-slideshow img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.slideshow-caption {
+    padding: 12px 16px 2px;
+
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.slideshow-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 16px 16px;
+}
+
+.slideshow-controls button,
+.filter-button {
+    padding: 8px 18px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    background: transparent;
+    color: var(--cream);
+
+    font: 500 0.9rem var(--sans);
+    cursor: pointer;
+
+    transition:
+        background 0.25s,
+        color 0.25s,
+        border-color 0.25s;
+}
+
+.slideshow-controls button:hover,
+.filter-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.filter-button.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--night);
+}
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 6px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.gallery-item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(8, 12, 6, 0.4);
+}
+
+.gallery-item[hidden] {
+    display: none !important;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-item figcaption {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--cream);
+}
+
+.gallery-item img,
+#slideImage {
+    cursor: zoom-in;
+}
+
+
+/* ---------- PHOTO LIGHTBOX ---------- */
+
+#natureLightbox {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+
+    padding: 25px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(8, 12, 6, 0.94);
+}
+
+#natureLightbox.show {
+    display: flex;
+}
+
+#natureLightbox img {
+    max-width: 92%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+#lightboxCaption {
+    margin-top: 14px;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+}
+
+#closeLightbox {
+    position: absolute;
+    top: 16px;
+    right: 26px;
+
+    border: 0;
+    background: none;
+
+    color: var(--cream);
+    font-size: 2.4rem;
+    cursor: pointer;
+}
+
+
+/* ---------- GREEN VIDEOS ---------- */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    margin-top: 24px;
+
+    overflow: hidden;
+    border-radius: 12px;
+    background: #080C06;
+    border: 1px solid var(--line);
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+.video-credit {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--gold) !important;
+}
+
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    align-self: start;
+    position: sticky;
+    top: 90px;
+    padding: 30px;
+}
+
+.sidebar h2 {
+    margin: 4px 0 12px;
+    font-size: 1.7rem;
+}
+
+.sidebar-divider {
+    width: 40px;
+    height: 2px;
+    margin: 22px 0;
+    background: var(--gold);
+}
+
+.sidebar .sidebar-quote {
+    padding-left: 14px;
+    border-left: 2px solid var(--gold);
+
+    font: italic 400 1.2rem/1.6 var(--serif);
+}
+
+.sidebar-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- CONTACT FORM ---------- */
+
+.contact-form {
+    margin-top: 22px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--sage);
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    background: rgba(244, 233, 208, 0.07);
+    color: var(--cream);
+
+    font: 400 1rem var(--sans);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(244, 233, 208, 0.45);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* ---------- MODAL POPUP ---------- */
+
+.tip-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    padding: 20px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(8, 12, 6, 0.75);
+}
+
+.tip-modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 460px;
+
+    padding: 36px;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    background: #1b2415;
+}
+
+.modal-content h2 {
+    margin: 4px 0 12px;
+    font-size: 1.9rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+
+    border: 0;
+    background: none;
+
+    color: var(--cream);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+
+/* ---------- BACK TO TOP ---------- */
+
+#backToTop {
+    display: none;
+
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(20, 27, 16, 0.7);
+    color: var(--gold);
+
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+#backToTop.visible {
+    display: block;
+}
+
+#backToTop:hover {
+    background: var(--gold);
+    color: var(--night);
+}
+
+
+/* ---------- FOOTER ---------- */
+
+#footer {
+    padding: 28px 15px;
+
+    text-align: center;
+
+    background: rgba(8, 12, 6, 0.7);
+    border-top: 1px solid var(--line);
+}
+
+#footer p {
+    margin: 4px;
+    font-size: 0.9rem;
+    color: rgba(244, 233, 208, 0.8);
+}
+
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 900px) {
+
+    .page-layout {
+        grid-template-columns: 1fr;
+        padding: 0 24px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .page-layout {
+        padding: 0 14px;
+        margin: 24px auto;
+    }
+
+    .content-card {
+        padding: 24px;
+    }
+
+    #story {
+        padding: 26px;
+    }
+
+    .content-card h2 {
+        font-size: 1.9rem;
+    }
+
+    .color-list,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-slideshow img {
+        height: 220px;
+    }
+
+    #navigation a {
+        padding: 6px 9px;
+        font-size: 0.82rem;
+    }
+
+    .home-intro .howto-button {
+        margin-left: 0;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+
+    .entrance-content h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .entrance-message {
+        font-size: 1.15rem;
+        padding: 0 10px;
+    }
+
+    #header {
+        min-height: 65vh;
+    }
+
+    .slideshow-controls button {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+
+}
+
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes panelIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes slideFade {
+    from { opacity: 0; transform: scale(1.04); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(233, 199, 123, 0); }
+    50%      { box-shadow: 0 0 22px 2px rgba(233, 199, 123, 0.35); }
+}
+
+
+/* ---------- HERO + NAV: ENTRANCE SEQUENCE AFTER THE DOOR OPENS ---------- */
+
+body.anim .hero-content > *,
+body.anim #navigation {
+    opacity: 0;
+}
+
+body.anim.site-ready .hero-content > * {
+    opacity: 1;
+    animation: fadeUp 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+body.anim.site-ready .hero-content h1 { animation-delay: 0.1s; }
+body.anim.site-ready .hero-content p { animation-delay: 0.4s; }
+body.anim.site-ready .hero-content .hero-button { animation-delay: 0.7s; }
+
+body.anim.site-ready #navigation {
+    opacity: 1;
+    animation: fadeDown 1s ease 0.9s backwards;
+}
+
+.hero-content {
+    will-change: transform, opacity;
+}
+
+
+/* ---------- SCROLL REVEAL ---------- */
+
+.reveal {
+    opacity: 0;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: var(--d, 0s);
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+#navigation a {
+    position: relative;
+}
+
+#navigation a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+#navigation a:hover,
+#navigation a.current {
+    color: var(--gold);
+    border-color: transparent;
+}
+
+#navigation a:hover::after,
+#navigation a.current::after {
+    transform: scaleX(1);
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+.hero-button,
+.home-button,
+.howto-button,
+.submit-button {
+    transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-button:hover,
+.home-button:hover,
+.howto-button:hover,
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(233, 199, 123, 0.22);
+}
+
+/* Gentle glow on the "Enter the garden" button once it appears */
+#enterGarden {
+    animation:
+        rise 2s ease 2.4s forwards,
+        glowPulse 3.4s ease-in-out 4.6s infinite;
+}
+
+
+/* ---------- SMALL INTERACTIVE ITEMS ---------- */
+
+.color-item {
+    transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.color-item:hover {
+    transform: translateY(-3px);
+    background: rgba(244, 233, 208, 0.12);
+}
+
+.color-swatch {
+    transition: transform 0.4s ease;
+}
+
+.color-item:hover .color-swatch {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+.gallery-item {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ---------- ACCORDION ---------- */
+
+.accordion-icon {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-panel:not([hidden]) {
+    animation: panelIn 0.4s ease;
+}
+
+
+/* ---------- GALLERY ---------- */
+
+.slide-fade {
+    animation: slideFade 0.7s ease;
+}
+
+#natureLightbox.show {
+    animation: fadeIn 0.3s ease;
+}
+
+#natureLightbox.show img {
+    animation: zoomIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+/* ---------- MODAL ---------- */
+
+.tip-modal.show {
+    animation: fadeIn 0.3s ease;
+}
+
+.tip-modal.show .modal-content {
+    animation: modalIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+/* ---------- BACK TO TOP + FORM ---------- */
+
+#backToTop {
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+#backToTop.visible {
+    animation: fadeUp 0.4s ease backwards;
+}
+
+#backToTop:hover {
+    transform: translateY(-3px);
+}
+
+.form-group input,
+.form-group textarea {
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    box-shadow: 0 0 0 3px rgba(233, 199, 123, 0.15);
+}
+
+
+/* ---------- REDUCED MOTION ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
